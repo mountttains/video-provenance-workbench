@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Video Provenance Workbench</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">证据工作台</div>
+      <nav>
+        <a class="active" href="#material">素材与证据</a>
+        <a href="#review">分析复核</a>
+        <a href="#creative">创意方案</a>
+        <a href="#generation">视频生成</a>
+      </nav>
+      <p>Evidence-first · Local-first</p>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <span class="eyebrow">Video Provenance Workbench</span>
+          <h1>从可验证素材到可追溯创意</h1>
+          <p>当前仅执行本地媒体事实与人工确认；未配置模型时不会生成语义结论。</p>
+        </div>
+        <span id="health" class="status">正在检查</span>
+      </header>
+
+      <section class="flow">
+        <span>01 素材与证据</span><i></i><span>02 人工复核</span><i></i><span>03 创意</span><i></i><span>04 视频生成</span>
+      </section>
+
+      <section id="material" class="card">
+        <div class="step">01</div>
+        <div class="content">
+          <h2>导入本地测试素材</h2>
+          <p>上传后只计算 SHA256、文件大小及 ffprobe 可验证信息。</p>
+          <form id="upload-form">
+            <input id="video-file" type="file" accept="video/*" required />
+            <button type="submit">导入并生成证据</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="review" class="card disabled">
+        <div class="step">02</div>
+        <div class="content">
+          <h2>分析与人工复核</h2>
+          <p id="analysis-summary">请先导入素材。</p>
+          <form id="review-form">
+            <input id="video-type" placeholder="视频类型（人工填写）" required disabled />
+            <input id="selling-point" placeholder="核心卖点（人工填写）" required disabled />
+            <textarea id="review-note" placeholder="复核说明" disabled></textarea>
+            <button type="submit" disabled>发布复核版本</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="creative" class="card disabled">
+        <div class="step">03</div>
+        <div class="content">
+          <h2>形成创意方案和提示词</h2>
+          <form id="creative-form">
+            <input id="direction" placeholder="创意方向" required disabled />
+            <input id="hook" placeholder="开场钩子" required disabled />
+            <textarea id="message" placeholder="核心信息" required disabled></textarea>
+            <input id="cta" placeholder="行动引导" required disabled />
+            <button type="submit" disabled>生成可追溯提示词</button>
+          </form>
+          <pre id="prompt-output"></pre>
+        </div>
+      </section>
+
+      <section id="generation" class="card disabled">
+        <div class="step">04</div>
+        <div class="content">
+          <h2>视频生成</h2>
+          <p>接口边界已经保留；获准 Provider 接入前明确显示未配置，不生成假视频。</p>
+          <button id="generate-button" type="button" disabled>创建生成任务</button>
+          <p id="generation-status"></p>
+        </div>
+      </section>
+      <div id="notice" role="status"></div>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
